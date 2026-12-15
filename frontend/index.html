@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Fraud Detection</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Online Fraud Detection</h1>
+    <p class="sub">API status: <span id="status" class="badge">checking...</span></p>
+    <section class="card">
+      <h2>Quick fill</h2>
+      <textarea id="csvRow" rows="3" placeholder="Paste ONE row of comma-separated feature values (same order as the form). If it has an extra last value (Class), it is ignored."></textarea>
+      <div class="row">
+        <button id="fillCsv" type="button" class="secondary">Fill from CSV row</button>
+        <button id="fillRandom" type="button" class="secondary">Random sample</button>
+        <button id="clearBtn" type="button" class="secondary">Clear</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Transaction features</h2>
+      <div id="fields" class="grid"></div>
+      <button id="predictBtn" type="button">Check transaction</button>
+      <p id="error" class="error hidden"></p>
+    </section>
+    <section id="result" class="card result hidden">
+      <div id="verdict" class="verdict">-</div>
+      <p>Fraud probability: <strong id="prob">-</strong></p>
+      <div class="bar"><div id="barFill" class="bar-fill"></div><div id="barThr" class="bar-thr"></div></div>
+      <p class="small">Decision threshold used: <span id="thr">-</span> | Model: <span id="mname">-</span></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
